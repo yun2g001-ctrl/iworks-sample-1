@@ -423,6 +423,73 @@
   line-height: 1.9;
   text-align: left;
 }
+
+/* お問い合わせエリア */
+footer {
+  background: #6B8E78;
+  color: #FFFFFF;
+  padding: 65px 24px 35px;
+  text-align: center;
+  margin-top: 64px;
+}
+
+.contact-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.contact-sub {
+  display: block;
+  color: #F7C5A8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.contact-inner h2 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: clamp(28px, 4vw, 36px);
+  margin-bottom: 18px;
+}
+
+.contact-lead {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.contact-desc {
+  font-size: 14px;
+  line-height: 2;
+  color: rgba(255,255,255,0.9);
+}
+
+.contact-decoration {
+  width: 55px;
+  height: 3px;
+  background: #E8B18F;
+  margin: 32px auto;
+  border-radius: 10px;
+}
+
+.footer-logo {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.footer-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+}
+
+.copyright {
+  font-size: 12px;
+  color: rgba(255,255,255,0.72);
+  margin-top: 25px;
+}
     
   </style>
 </head>
@@ -543,11 +610,33 @@
   </div>
 </main>
 
+
 <footer id="contact">
-  <div class="footer-logo">愛ワークス</div>
-  <p>見学・体験のご相談はお気軽にお問い合わせください。</p>
-  <p class="copyright">© 2026 愛ワークス All Rights Reserved.</p>
+  <div class="contact-inner">
+    <span class="contact-sub">CONTACT</span>
+
+    <h2>見学・ご相談</h2>
+
+    <p class="contact-lead">
+      まずは気軽にお話ししませんか？
+    </p>
+
+    <p class="contact-desc">
+      見学・体験についてのご相談をお待ちしています。<br>
+      あなたの「働きたい」という気持ちを大切にします。
+    </p>
+
+    <div class="contact-decoration"></div>
+
+    <div class="footer-logo">愛ワークス</div>
+    <p class="footer-sub">就労継続支援A型事業所</p>
+
+    <p class="copyright">
+      © 2026 愛ワークス All Rights Reserved.
+    </p>
+  </div>
 </footer>
+
 
 <script>
   const revealTargets = document.querySelectorAll('.reveal');
