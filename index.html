@@ -207,11 +207,14 @@
     }
 
     /* 特徴カード */
-    .features-grid {
+.features-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 720px;
+      margin: 0 auto;
     }
+
     .feature-card {
       background-color: rgba(255, 255, 255, 0.96);
       padding: 32px 24px;
@@ -225,20 +228,32 @@
       transform: translateY(-8px);
       box-shadow: 0 18px 36px rgba(107, 142, 120, 0.15);
     }
-    .feature-badge {
+
+.feature-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 54px;
-      height: 54px;
-      background-color: var(--accent-orange-light);
-      color: var(--accent-orange);
-      font-size: 20px;
-      border-radius: 50%;
-      margin-bottom: 16px;
-      font-family: 'Zen Maru Gothic', sans-serif;
+      min-width: 68px;
+      height: 36px;
+      padding: 0 14px;
+      background-color: var(--accent-orange);
+      color: var(--white);
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-family: 'Noto Sans JP', sans-serif;
       font-weight: 700;
+      white-space: nowrap;
     }
+    .feature-card {
+      text-align: left;
+    }
+    .feature-card p {
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
     .feature-card h3 {
       font-family: 'Zen Maru Gothic', sans-serif;
       font-size: 18px;
