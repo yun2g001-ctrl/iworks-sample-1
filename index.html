@@ -1,1 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow"> <!-- クライアント確認用・検索避け -->
+  <title>就労支援事業所 愛ワークス｜あなたの「働きたい」に寄り添う、あたたかな居場所</title>
+  
+  <!-- Google Fonts: やわらかい丸ゴシックと読みやすいゴシック -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 
+  <style>
+    :root {
+      --bg-warm: #FCF9F4;        /* やさしいアイボリー */
+      --main-sage: #6B8E78;      /* おだやかなセージグリーン */
+      --main-sage-light: #EBF2EC;/* 淡いセージグリーン */
+      --accent-orange: #E08E65;  /* あたたかいくすみオレンジ */
+      --accent-orange-light: #FBF0EA;
+      --text-dark: #3E3631;      /* 黒すぎないダークブラウン */
+      --text-muted: #726760;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-warm);
+      color: var(--text-dark);
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.8;
+    }
+
+    /* ヘッダー */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(252, 249, 244, 0.96);
+      border-bottom: 2px solid #F0E8DD;
+      box-shadow: 0 4px 16px rgba(107, 142, 120, 0.04);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-title {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--main-sage);
+      letter-spacing: 0.05em;
+    }
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+    nav a:hover {
+      color: var(--main-sage);
+    }
+    .btn-contact-nav {
+      background-color: var(--accent-orange);
+      color: var(--white);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(224, 142, 101, 0.2);
+    }
+    .btn-contact-nav:hover {
+      background-color: #D37A4F;
+      color: var(--white);
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      max-width: 1140px;
+      margin: 32px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-content {
+      padding-right: 16px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--main-sage-light);
+      color: var(--main-sage);
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.45;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+    .hero-title span {
+      color: var(--main-sage);
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+    .hero-image-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(107, 142, 120, 0.12);
+      border: 6px solid var(--white);
+    }
+    .hero-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-main {
+      display: inline-block;
+      background-color: var(--accent-orange);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 6px 16px rgba(224, 142, 101, 0.25);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-main:hover {
+      transform: translateY(-2px);
+      background-color: #D37A4F;
+    }
+    .btn-sub {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--main-sage);
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 2px solid var(--main-sage);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-sub:hover {
+      transform: translateY(-2px);
+      background-color: var(--main-sage-light);
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 64px 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-sub {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 14px;
+      color: var(--accent-orange);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .section-title {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 26px;
+      color: var(--text-dark);
+      margin-top: 4px;
+    }
+
+    /* 特徴・大切にしていること */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background-color: var(--white);
+      padding: 32px 24px;
+      border-radius: 16px;
+      border: 1px solid #F0E8DD;
+      box-shadow: 0 8px 24px rgba(107, 142, 120, 0.04);
+      text-align: center;
+      transition: transform 0.25s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      background-color: var(--accent-orange-light);
+      color: var(--accent-orange);
+      font-size: 24px;
+      border-radius: 50%;
+      margin-bottom: 16px;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
+    }
+    .feature-card h3 {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 18px;
+      color: var(--main-sage);
+      margin-bottom: 12px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    /* サービス案内 */
+    .service-box {
+      background-color: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      border: 1px solid #F0E8DD;
+      box-shadow: 0 10px 30px rgba(107, 142, 120, 0.03);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .service-content h3 {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 22px;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+    .service-content h3 span {
+      color: var(--accent-orange);
+    }
+    .service-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .service-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    .service-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--main-sage);
+      font-weight: bold;
+    }
+
+    /* フッター */
+    footer {
+      background-color: var(--main-sage);
+      color: var(--white);
+      padding: 48px 24px 24px;
+      text-align: center;
+      margin-top: 64px;
+    }
+    .footer-content {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 32px;
+    }
+    .footer-logo {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .footer-nav {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+    }
+    .footer-nav a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+    }
+    .footer-nav a:hover {
+      color: var(--white);
+    }
+    .copyright {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin: 16px auto;
+      }
+      .hero-content {
+        padding-right: 0;
+      }
+      header .header-inner {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <span class="logo-title">愛ワークス</span>
+      <span class="logo-sub">就労継続支援B型事業所（愛知県）</span>
+    </div>
+    <nav>
+      <a href="#about">愛ワークスについて</a>
+      <a href="#features">3つの特徴</a>
+      <a href="#service">活動内容</a>
+      <a href="#contact" class="btn-contact-nav">見学・ご相談はこちら</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ヒーロー -->
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">自分らしく、一歩ずつ。</span>
+      <h1 class="hero-title">
+        今日が<span>ほっと安心</span>できる場所、<br>
+        明日が楽しみになる場所。
+      </h1>
+      <p class="hero-desc">
+        愛ワークスは、一人ひとりの「やってみたい」に寄り添い、自分のペースで安心して働ける就労支援事業所です。あたたかい仲間とスタッフが、あなたの第一歩を優しく応援します。
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-main">見学・体験を申し込む</a>
+        <a href="#about" class="btn-sub">愛ワークスについて詳しく</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="./main-visual.jpg" alt="愛ワークスでのあたたかい活動風景">
+    </div>
+  </div>
+
+  <!-- 特徴 -->
+  <section id="features">
+    <div class="section-header">
+      <span class="section-sub">OUR FEATURES</span>
+      <h2 class="section-title">愛ワークスの3つの特徴</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-badge">01</span>
+        <h3>一人ひとりのペースを大切に</h3>
+        <p>週1日・短時間からのスタートも大歓迎。その日の体調や気持ちに合わせ、無理のないペースで作業を進められます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-badge">02</span>
+        <h3>あたたかく、家族のような雰囲気</h3>
+        <p>「おはよう」と笑顔で迎え合えるアットホームな居場所。いつでも相談できるスタッフがいつもそばにいます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-badge">03</span>
+        <h3>やりがいが見つかる多様な作業</h3>
+        <p>手作業、軽作業、パソコン、創作活動など、興味や得意に合わせてさまざまな仕事に挑戦できます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 活動内容 -->
+  <section id="service" style="background-color: #F6EFE6; border-radius: 24px; padding: 64px 40px; margin: 32px auto;">
+    <div class="section-header">
+      <span class="section-sub">ACTIVITIES</span>
+      <h2 class="section-title">日々の活動・お仕事内容</h2>
+    </div>
+    <div class="service-box">
+      <div class="service-content">
+        <h3><span>楽しく取り組める</span>多彩な作業プログラム</h3>
+        <p style="margin-bottom: 16px; font-size: 14.5px; color: var(--text-muted);">
+          利用者のみなさまの得意分野や「やってみたい」を形にするため、さまざまな作業をご用意しています。
+        </p>
+        <ul class="service-list">
+          <li><strong>軽作業・手芸・クラフト：</strong>袋詰め、シール貼り、ハンドメイド作品制作など</li>
+          <li><strong>パソコン作業：</strong>データ入力、文書作成、デザインの基礎など</li>
+          <li><strong>生活支援・レクリエーション：</strong>季節のイベントや親睦会も行っています</li>
+        </ul>
+        <a href="#contact" class="btn-main" style="padding: 10px 24px; font-size: 14px;">一日の流れを見る</a>
+      </div>
+      <div style="border-radius: 12px; overflow: hidden; background: var(--white); padding: 12px; border: 1px solid #EADCC9;">
+        <h4 style="font-family: 'Zen Maru Gothic', sans-serif; font-size: 16px; margin-bottom: 12px; text-align: center; color: var(--main-sage);">見学・体験はいつでも受付中</h4>
+        <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px; text-align: center;">
+          実際の雰囲気や作業の様子を、まずは気軽に見に来てみませんか？ご家族や相談支援専門員の方のご同伴も歓迎です。
+        </p>
+        <div style="text-align: center;">
+          <a href="#contact" class="btn-sub" style="font-size: 13.5px; padding: 10px 20px;">まずは見学・相談してみる</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">愛ワークス</div>
+    <p style="font-size: 13px; color: rgba(255, 255, 255, 0.85);">就労継続支援B型事業所｜愛知県名古屋市</p>
+    <div class="footer-nav">
+      <a href="#about">愛ワークスについて</a>
+      <a href="#features">3つの特徴</a>
+      <a href="#service">活動内容</a>
+      <a href="#contact">お問い合わせ</a>
+    </div>
+  </div>
+  <p class="copyright">© 愛ワークス All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
