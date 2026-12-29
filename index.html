@@ -490,7 +490,102 @@ footer {
   color: rgba(255,255,255,0.72);
   margin-top: 25px;
 }
-    
+
+/* お問い合わせフォーム */
+.contact-form {
+  max-width: 580px;
+  margin: 35px auto 0;
+  padding: 35px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  text-align: left;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  color: #3E3631;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.form-group label span {
+  display: inline-block;
+  color: #FFFFFF;
+  background: #E08E65;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #E5DED5;
+  border-radius: 9px;
+  background: #FCF9F4;
+  color: #3E3631;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s,
+              box-shadow 0.25s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #6B8E78;
+  box-shadow: 0 0 0 3px rgba(107,142,120,0.12);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.8;
+}
+
+.contact-submit {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 30px auto 0;
+  padding: 15px;
+  border: none;
+  border-radius: 999px;
+  background: #E08E65;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s,
+              transform 0.25s;
+}
+
+.contact-submit:hover {
+  background: #D37A4F;
+  transform: translateY(-3px);
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .contact-form {
+    padding: 24px 18px;
+  }
+
+  .contact-inner h2 {
+    font-size: 28px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -610,11 +705,10 @@ footer {
   </div>
 </main>
 
-
 <footer id="contact">
   <div class="contact-inner">
-    <span class="contact-sub">CONTACT</span>
 
+    <span class="contact-sub">CONTACT</span>
     <h2>見学・ご相談</h2>
 
     <p class="contact-lead">
@@ -622,9 +716,51 @@ footer {
     </p>
 
     <p class="contact-desc">
-      見学・体験についてのご相談をお待ちしています。<br>
-      あなたの「働きたい」という気持ちを大切にします。
+      見学・体験についてのご相談をお待ちしています。
     </p>
+
+    <div class="contact-decoration"></div>
+
+    <form class="contact-form"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST">
+
+      <div class="form-group">
+        <label for="user-name">お名前 <span>必須</span></label>
+        <input type="text" id="user-name"
+               name="お名前" placeholder="お名前を入力してください"
+               required>
+      </div>
+
+      <div class="form-group">
+        <label for="user-email">メールアドレス <span>必須</span></label>
+        <input type="email" id="user-email"
+               name="メールアドレス"
+               placeholder="example@mail.com"
+               required>
+      </div>
+
+      <div class="form-group">
+        <label for="user-tel">電話番号</label>
+        <input type="tel" id="user-tel"
+               name="電話番号"
+               placeholder="電話番号を入力してください">
+      </div>
+
+      <div class="form-group">
+        <label for="user-message">メッセージ <span>必須</span></label>
+        <textarea id="user-message"
+                  name="メッセージ"
+                  rows="6"
+                  placeholder="ご相談内容をご入力ください"
+                  required></textarea>
+      </div>
+
+      <button type="submit" class="contact-submit">
+        送信する
+      </button>
+
+    </form>
 
     <div class="contact-decoration"></div>
 
@@ -634,9 +770,9 @@ footer {
     <p class="copyright">
       © 2026 愛ワークス All Rights Reserved.
     </p>
+
   </div>
 </footer>
-
 
 <script>
   const revealTargets = document.querySelectorAll('.reveal');
